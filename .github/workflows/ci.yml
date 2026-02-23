@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Build
+        run: npx astro build
+
+      - name: Check page weight (homepage)
+        run: |
+          SIZE=$(stat -c%s dist/index.html 2>/dev/null || stat -f%z dist/index.html)
+          echo "Homepage HTML size: ${SIZE} bytes"
+          # Total page weight check would need all assets; this is a basic sanity check
+          TOTAL=$(du -sb dist/ 2>/dev/null | cut -f1 || du -sk dist/ | awk '{print $1 * 1024}')
+          echo "Total dist size: ${TOTAL} bytes"
+
+      - name: Verify critical pages exist
+        run: |
+          test -f dist/index.html || (echo "Missing: index.html" && exit 1)
+          test -f dist/how-it-works/index.html || (echo "Missing: how-it-works" && exit 1)
+          test -f dist/blog/index.html || (echo "Missing: blog index" && exit 1)
+          test -f dist/privacy/index.html || (echo "Missing: privacy" && exit 1)
+          test -f dist/terms/index.html || (echo "Missing: terms" && exit 1)
+          test -f dist/404.html || (echo "Missing: 404" && exit 1)
+          test -f dist/robots.txt || (echo "Missing: robots.txt" && exit 1)
+          test -f dist/rss.xml || (echo "Missing: rss.xml" && exit 1)
+          test -f dist/sitemap-index.xml || (echo "Missing: sitemap" && exit 1)
+          test -f dist/_headers || (echo "Missing: _headers" && exit 1)
+          echo "All critical pages verified."

@@ -1,0 +1,54 @@
+---
+const steps = [
+  {
+    number: '1',
+    title: 'Connect your Google Drive',
+    description: 'Sign in and choose where your book lives. DraftCrane works with the files you already have.',
+    placeholder: 'Google Drive connection screen',
+  },
+  {
+    number: '2',
+    title: 'Write chapter by chapter with AI',
+    description: 'Structure your book into chapters. When you need help, the AI reads your chapter before suggesting rewrites.',
+    placeholder: 'Chapter editor with AI rewrite panel',
+  },
+  {
+    number: '3',
+    title: 'Export a real book file',
+    description: 'One click to generate a formatted PDF or EPUB, saved straight to your Google Drive.',
+    placeholder: 'Export dialog with PDF and EPUB options',
+  },
+];
+---
+
+<section class="bg-white px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="text-center font-sans text-2xl font-bold text-slate-900 sm:text-3xl">
+      How it works
+    </h2>
+
+    <div class="mt-12 grid gap-12 sm:gap-16 lg:grid-cols-3">
+      {steps.map((step) => (
+        <div class="text-center">
+          <div class="mx-auto mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 font-sans text-lg font-bold text-brand-700">
+            {step.number}
+          </div>
+          <!-- Placeholder for real product screenshot -->
+          <div
+            class="aspect-[4/3] rounded-lg bg-slate-100 border border-slate-200 mb-5 flex items-center justify-center"
+            role="img"
+            aria-label={step.placeholder}
+          >
+            <p class="font-sans text-xs text-slate-400 px-4">{step.placeholder}</p>
+          </div>
+          <h3 class="font-sans text-lg font-semibold text-slate-900">
+            {step.title}
+          </h3>
+          <p class="mt-2 text-slate-600">
+            {step.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

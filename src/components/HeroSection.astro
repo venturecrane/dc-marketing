@@ -1,0 +1,37 @@
+---
+import CTAButton from './CTAButton.astro';
+---
+
+<section class="relative bg-white px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div>
+        <h1 class="font-sans text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          Write the book you've been putting off — organized, AI-assisted, in your Google&nbsp;Drive.
+        </h1>
+        <p class="mt-5 text-lg text-slate-600 leading-relaxed sm:text-xl">
+          DraftCrane gives consultants and coaches a structured place to write their nonfiction book, with an AI writing partner that knows your chapter. Your manuscript stays in your Google Drive — always yours.
+        </p>
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <CTAButton
+            campaign="homepage-hero"
+            text="Start writing free — no credit card required"
+          />
+        </div>
+      </div>
+
+      <div class="relative">
+        <!-- Placeholder for real product screenshot -->
+        <div
+          class="aspect-[4/3] rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center"
+          role="img"
+          aria-label="DraftCrane editor showing a chapter being written on an iPad"
+        >
+          <p class="font-sans text-sm text-slate-400 text-center px-8">
+            Product screenshot — editor on iPad
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

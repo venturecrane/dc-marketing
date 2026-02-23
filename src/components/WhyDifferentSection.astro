@@ -1,0 +1,41 @@
+---
+const differentiators = [
+  {
+    title: 'Your files stay in your Google Drive',
+    description: 'Your manuscript is not locked in another app. Every chapter, every draft lives in your own Drive folder. You own your book.',
+    icon: '📂',
+  },
+  {
+    title: 'AI that reads your chapter first',
+    description: 'Other tools give you generic AI. DraftCrane reads the chapter you are working on before suggesting a rewrite. The result sounds like you, not a chatbot.',
+    icon: '✍️',
+  },
+  {
+    title: 'Built for your iPad',
+    description: 'DraftCrane is a browser app designed for iPad Safari. Write on the couch, at a coffee shop, or between client calls. No desktop required.',
+    icon: '📱',
+  },
+];
+---
+
+<section class="bg-slate-50 px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="text-center font-sans text-2xl font-bold text-slate-900 sm:text-3xl">
+      Why it is different
+    </h2>
+
+    <div class="mt-12 grid gap-8 sm:gap-10 lg:grid-cols-3">
+      {differentiators.map((item) => (
+        <div class="rounded-xl bg-white p-6 shadow-sm border border-slate-100">
+          <div class="text-3xl mb-4" aria-hidden="true">{item.icon}</div>
+          <h3 class="font-sans text-lg font-semibold text-slate-900">
+            {item.title}
+          </h3>
+          <p class="mt-2 text-slate-600 leading-relaxed">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import CTAButton from '../components/CTAButton.astro';
+
+const features = [
+  {
+    title: 'Keep everything organized',
+    description: 'Your book has chapters. DraftCrane gives each one its own space. Drag them into order. See your table of contents take shape as you write. No more scrolling through a single endless document.',
+    extra: 'Each chapter auto-saves to your Google Drive. You can see them in your Drive folder at any time, even if you never open DraftCrane again.',
+    placeholder: 'Chapter list sidebar showing organized book structure',
+  },
+  {
+    title: 'Write with an AI that knows your book',
+    description: 'Select any passage and ask the AI to rewrite, expand, or simplify it. Unlike ChatGPT, the AI reads your entire chapter before suggesting changes. The result sounds like you wrote it, because you guided it.',
+    extra: 'Every AI suggestion requires your approval. Nothing changes in your manuscript until you say so. You are the author — the AI is the writing partner.',
+    placeholder: 'AI rewrite panel with selected text and suggested revision',
+  },
+  {
+    title: 'Your files, your Google Drive',
+    description: 'DraftCrane works with your Google Drive. Your chapters are Google Docs in a folder you choose. We can only see files inside that folder — nothing else in your Drive.',
+    extra: 'If you stop using DraftCrane tomorrow, every word you wrote is still in your Drive, in standard Google Docs format. No exports, no data requests, no waiting.',
+    placeholder: 'Google Drive folder showing chapter documents',
+  },
+  {
+    title: 'Export a real book file in one click',
+    description: 'When your manuscript is ready, generate a formatted PDF or EPUB file. One click, saved to your Google Drive. Hand it to an editor, upload it to a publisher, or share it with colleagues.',
+    extra: 'No wrestling with formatting software. No copy-pasting between tools. Your manuscript goes from organized chapters to a real book file.',
+    placeholder: 'Export dialog showing PDF and EPUB options',
+  },
+];
+---
+
+<PageLayout
+  title="How DraftCrane Works — From scattered notes to a real book"
+  description="See how DraftCrane helps consultants and coaches organize, write, and export their nonfiction book. AI-assisted, chapter-based, in your Google Drive."
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="text-center mb-16">
+      <h1 class="font-sans text-3xl font-bold text-slate-900 sm:text-4xl">
+        How DraftCrane works
+      </h1>
+      <p class="mt-4 mx-auto max-w-2xl text-lg text-slate-600">
+        Built for consultants, coaches, and subject-matter experts writing a nonfiction book. If you have the knowledge but not the system, this is how DraftCrane helps.
+      </p>
+    </div>
+
+    <div class="space-y-20">
+      {features.map((feature, index) => (
+        <div class:list={[
+          'grid gap-8 items-center lg:grid-cols-2 lg:gap-12',
+          index % 2 === 1 && 'lg:[direction:rtl] lg:*:[direction:ltr]',
+        ]}>
+          <!-- Screenshot placeholder -->
+          <div
+            class="aspect-[4/3] rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center"
+            role="img"
+            aria-label={feature.placeholder}
+          >
+            <p class="font-sans text-sm text-slate-400 px-6 text-center">
+              {feature.placeholder}
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-sans text-2xl font-bold text-slate-900">
+              {feature.title}
+            </h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              {feature.description}
+            </p>
+            <p class="mt-3 text-slate-500 leading-relaxed text-sm">
+              {feature.extra}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 text-center">
+      <CTAButton campaign="how-it-works" text="Start writing free" />
+    </div>
+  </section>
+</PageLayout>

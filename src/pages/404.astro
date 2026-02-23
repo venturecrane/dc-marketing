@@ -1,0 +1,26 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Page Not Found — DraftCrane"
+  description="The page you are looking for does not exist."
+>
+  <section class="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6 sm:py-32">
+    <p class="font-sans text-sm font-semibold uppercase tracking-wider text-brand-600">
+      404
+    </p>
+    <h1 class="mt-2 font-sans text-3xl font-bold text-slate-900 sm:text-4xl">
+      Page not found
+    </h1>
+    <p class="mt-4 text-lg text-slate-600">
+      The page you are looking for does not exist or has been moved.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-block font-sans text-sm font-semibold text-brand-600 hover:text-brand-700 no-underline transition-colors"
+    >
+      &larr; Back to homepage
+    </a>
+  </section>
+</PageLayout>

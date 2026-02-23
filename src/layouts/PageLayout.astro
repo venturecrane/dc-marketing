@@ -1,0 +1,31 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  author?: string;
+}
+
+const { title, description, ogImage, ogType, publishedTime, author } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  ogType={ogType}
+  publishedTime={publishedTime}
+  author={author}
+>
+  <Nav />
+  <main id="main-content" class="pt-16">
+    <slot />
+  </main>
+  <Footer />
+</BaseLayout>

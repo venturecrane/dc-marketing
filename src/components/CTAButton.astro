@@ -1,0 +1,30 @@
+---
+interface Props {
+  campaign: string;
+  text?: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+}
+
+const {
+  campaign,
+  text = 'Start writing free',
+  variant = 'primary',
+  class: className = '',
+} = Astro.props;
+
+const href = `https://draftcrane.app?utm_source=marketing&utm_medium=web&utm_campaign=${campaign}`;
+
+const baseStyles = 'inline-block font-sans font-semibold text-center transition-colors duration-150 no-underline';
+const sizeStyles = 'px-6 py-3 text-base min-h-[48px]';
+const variantStyles = variant === 'primary'
+  ? 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 rounded-lg'
+  : 'text-brand-600 hover:text-brand-700 underline underline-offset-4';
+---
+
+<a
+  href={href}
+  class:list={[baseStyles, sizeStyles, variantStyles, className]}
+>
+  {text}
+</a>

@@ -1,0 +1,43 @@
+---
+/**
+ * Testimonial section — conditionally rendered.
+ *
+ * Per BR-014: If no real testimonial with name and title exists,
+ * this component should NOT be included in the page at all.
+ * The parent page controls whether to render this component.
+ *
+ * To enable: add a real testimonial below and include this
+ * component in the homepage. To disable: remove the component
+ * from the homepage (do not render with placeholder content).
+ */
+
+// Set to true and fill in real data when a testimonial is available
+const hasTestimonial = false;
+
+const testimonial = {
+  quote: '',
+  name: '',
+  title: '',
+  city: '',
+};
+---
+
+{hasTestimonial && (
+  <section class="bg-white px-4 py-16 sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <blockquote>
+        <p class="text-xl text-slate-700 leading-relaxed italic">
+          "{testimonial.quote}"
+        </p>
+        <footer class="mt-6">
+          <p class="font-sans text-base font-semibold text-slate-900">
+            {testimonial.name}
+          </p>
+          <p class="font-sans text-sm text-slate-500">
+            {testimonial.title}, {testimonial.city}
+          </p>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+)}

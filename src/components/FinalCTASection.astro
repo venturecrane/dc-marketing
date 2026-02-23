@@ -1,0 +1,23 @@
+---
+import CTAButton from './CTAButton.astro';
+---
+
+<section class="bg-white px-4 py-16 sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-2xl text-center">
+    <h2 class="font-sans text-2xl font-bold text-slate-900 sm:text-3xl">
+      Your book is waiting.
+    </h2>
+    <p class="mt-4 text-lg text-slate-600">
+      Your book stays in your Google Drive. Cancel anytime.
+    </p>
+    <div class="mt-8 flex flex-col items-center gap-4">
+      <CTAButton campaign="homepage-footer" text="Start writing free" />
+      <a
+        href="/how-it-works"
+        class="font-sans text-sm text-brand-600 hover:text-brand-700 no-underline transition-colors"
+      >
+        See how it works &rarr;
+      </a>
+    </div>
+  </div>
+</section>
